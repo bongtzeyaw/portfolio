@@ -196,8 +196,122 @@
       74% { opacity: 0.6; }
       79% { opacity: 1; }
     }
+    /* Easter egg — progressive cracking */
+    .egg {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      width: 46px;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      opacity: 0.45;
+      transition: opacity 0.25s ease;
+      z-index: 10;
+    }
+    .egg:hover, .egg:focus-visible { opacity: 1; }
+    .egg svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .egg:hover svg, .egg:focus-visible svg {
+      animation: egg-wobble 0.8s ease-in-out infinite;
+      transform-origin: 50% 88%;
+    }
+    .egg[data-stage="3"] svg { filter: drop-shadow(0 0 7px rgba(53, 179, 137, 0.65)); }
+    .egg.hatched svg { animation: egg-burst 0.45s ease-out forwards; }
+    .crack { opacity: 0; transition: opacity 0.15s ease; }
+    .crack.open { opacity: 1; }
+    .egg-cta {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      right: 0;
+      white-space: nowrap;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #35b389;
+      text-shadow: 0 0 8px rgba(53, 179, 137, 0.9), 0 0 18px rgba(53, 179, 137, 0.5);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+    .egg:hover .egg-cta, .egg:focus-visible .egg-cta, .egg.teasing .egg-cta { opacity: 1; }
+    .shards { position: absolute; inset: 0; pointer-events: none; }
+    .shards i {
+      position: absolute;
+      left: 50%;
+      top: 55%;
+      width: 7px;
+      height: 9px;
+      border-radius: 2px;
+      opacity: 0;
+    }
+    .shards i:nth-child(3n) { background: #35b389; }
+    .shards i:nth-child(3n+1) { background: #b6bdc9; }
+    .shards i:nth-child(3n+2) { background: #4a94ef; }
+    .shards i:nth-child(1) { --tx: -36px; --ty: -48px; --rot: 160deg; }
+    .shards i:nth-child(2) { --tx: 30px; --ty: -54px; --rot: -120deg; }
+    .shards i:nth-child(3) { --tx: -50px; --ty: -14px; --rot: 90deg; }
+    .shards i:nth-child(4) { --tx: 48px; --ty: -20px; --rot: -200deg; }
+    .shards i:nth-child(5) { --tx: -26px; --ty: -66px; --rot: 240deg; }
+    .shards i:nth-child(6) { --tx: 16px; --ty: -70px; --rot: -80deg; }
+    .shards i:nth-child(7) { --tx: -54px; --ty: -38px; --rot: 130deg; }
+    .shards i:nth-child(8) { --tx: 54px; --ty: -44px; --rot: -150deg; }
+    .egg.hatched .shards i { animation: shard-fly 0.7s ease-out forwards; }
+    @keyframes egg-wobble {
+      0%, 100% { transform: rotate(0); }
+      25% { transform: rotate(-9deg); }
+      75% { transform: rotate(9deg); }
+    }
+    @keyframes egg-burst {
+      40% { transform: scale(1.25); opacity: 0.9; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    @keyframes shard-fly {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)); }
+    }
+    /* Easter egg — video modal */
+    .egg-modal { position: fixed; inset: 0; z-index: 20; }
+    .egg-backdrop { position: absolute; inset: 0; background: rgba(11, 13, 17, 0.8); }
+    .egg-card {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: min(90vw, 26rem);
+      height: fit-content;
+      background: var(--card-bg);
+      border: 1px solid var(--accent-deep);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 1.25rem;
+      animation: hatch-open 0.5s cubic-bezier(0.22, 0.9, 0.32, 1.15);
+    }
+    .egg-card video { display: block; width: 100%; aspect-ratio: 1; border-radius: 10px; background: #0b0d11; }
+    .egg-msg { margin-top: 0.9rem; color: var(--text-secondary); font-size: 0.95rem; text-align: center; }
+    .egg-close {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      z-index: 1;
+      width: 2rem;
+      height: 2rem;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .egg-close:hover, .egg-close:focus-visible { border-color: var(--accent); }
+    @keyframes hatch-open {
+      from { transform: translate(44vw, 42vh) scale(0.05); opacity: 0.3; }
+      to { transform: none; opacity: 1; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .ufo-scene .saucer, .ufo-scene .light, .ufo-scene .letter {
+      .ufo-scene .saucer, .ufo-scene .light, .ufo-scene .letter,
+      .egg svg, .shards i, .egg-card {
         animation: none !important;
       }
     }
@@ -234,6 +348,28 @@
       </a>
     </p>
   </main>
+  <button class="egg" type="button" aria-label="Hidden easter egg — crack it open" data-stage="0">
+    <svg viewBox="0 0 64 80" aria-hidden="true">
+      <path class="shell" d="M32 6 C 20 6 10 26 10 46 C 10 63 20 74 32 74 C 44 74 54 63 54 46 C 54 26 44 6 32 6 Z" fill="#b6bdc9"/>
+      <circle cx="24" cy="30" r="2" fill="#7e8794" opacity="0.4"/>
+      <circle cx="38" cy="24" r="1.5" fill="#7e8794" opacity="0.4"/>
+      <circle cx="30" cy="54" r="2" fill="#7e8794" opacity="0.4"/>
+      <circle cx="42" cy="46" r="1.5" fill="#7e8794" opacity="0.4"/>
+      <path class="crack" d="M14 42 l8 3 l-5 6 l9 2" stroke="#35b389" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path class="crack" d="M50 38 l-7 4 l5 5 l-8 4" stroke="#35b389" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path class="crack" d="M24 20 l6 6 l-4 5 l7 5 l-3 6" stroke="#35b389" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+    <span class="shards" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="egg-cta" aria-hidden="true"></span>
+  </button>
+  <div class="egg-modal" hidden>
+    <div class="egg-backdrop"></div>
+    <div class="egg-card" role="dialog" aria-modal="true" aria-label="Easter egg — breakdancing video">
+      <button class="egg-close" type="button" aria-label="Close">✕</button>
+      <video src="assets/easter-egg-dance.mp4" poster="assets/easter-egg-dance-poster.jpg" controls playsinline preload="none"></video>
+      <p class="egg-msg">My other passion is breakdancing 🤸‍♂️ — and I've got a project for dance lovers in the works. Stay tuned!</p>
+    </div>
+  </div>
   <script>
     const scene = document.querySelector('.ufo-scene');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -268,6 +404,68 @@
         else window.location.href = scene.href;
         scene.classList.remove('abducting');
       }, 1000);
+    });
+
+    // Easter egg: hover-wobbles (or taps) crack the shell in stages,
+    // then a click hatches it and opens the video modal
+    const egg = document.querySelector('.egg');
+    const eggCta = egg.querySelector('.egg-cta');
+    const cracks = egg.querySelectorAll('.crack');
+    const eggModal = document.querySelector('.egg-modal');
+    const eggClose = eggModal.querySelector('.egg-close');
+    const eggVideo = eggModal.querySelector('video');
+    const CTA_TEXT = ['', 'keep going…', 'almost there…', 'click to hatch!'];
+    let eggStage = 0;
+
+    function setEggStage(n) {
+      eggStage = Math.min(n, 3);
+      egg.dataset.stage = eggStage;
+      egg.classList.toggle('teasing', eggStage > 0);
+      cracks.forEach((crack, i) => crack.classList.toggle('open', i < eggStage));
+      eggCta.textContent = CTA_TEXT[eggStage];
+    }
+
+    egg.querySelector('svg').addEventListener('animationiteration', (event) => {
+      if (event.animationName === 'egg-wobble' && eggStage < 3) setEggStage(eggStage + 1);
+    });
+
+    egg.addEventListener('click', () => {
+      if (reducedMotion) { openEggModal(); return; }
+      if (eggStage < 3) { setEggStage(eggStage + 1); return; }
+      if (egg.classList.contains('hatched')) return;
+      egg.classList.add('hatched');
+      setTimeout(openEggModal, 400);
+    });
+
+    function openEggModal() {
+      eggModal.hidden = false;
+      if (!reducedMotion) {
+        eggVideo.muted = true;
+        eggVideo.play().catch(() => {});
+      }
+      eggClose.focus();
+    }
+
+    function closeEggModal() {
+      eggVideo.pause();
+      eggModal.hidden = true;
+      egg.classList.remove('hatched');
+      setEggStage(0);
+      egg.focus();
+    }
+
+    eggClose.addEventListener('click', closeEggModal);
+    eggModal.querySelector('.egg-backdrop').addEventListener('click', closeEggModal);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !eggModal.hidden) closeEggModal();
+    });
+    eggModal.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return;
+      const focusables = eggModal.querySelectorAll('button, video');
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     });
   </script>
 </body>
