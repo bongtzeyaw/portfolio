@@ -199,8 +199,9 @@
     /* Easter egg — progressive cracking */
     .egg {
       position: fixed;
-      right: 1.25rem;
-      bottom: 1.25rem;
+      right: 10rem;
+      bottom: 4.75rem;
+      transform: rotate(30deg);
       width: 46px;
       background: none;
       border: none;
@@ -222,8 +223,8 @@
     .crack.open { opacity: 1; }
     .egg-cta {
       position: absolute;
-      bottom: calc(100% + 10px);
-      right: 0;
+      bottom: calc(100% + 12px);
+      left: 50%;
       white-space: nowrap;
       font-size: 0.8rem;
       font-weight: 600;
@@ -231,6 +232,10 @@
       text-transform: uppercase;
       color: #35b389;
       text-shadow: 0 0 8px rgba(53, 179, 137, 0.9), 0 0 18px rgba(53, 179, 137, 0.5);
+      /* counter the button's 30deg tilt so the text reads horizontally,
+         centered on the egg's vertical axis */
+      transform: translateX(-50%) rotate(-30deg) translateX(-23px);
+      transform-origin: bottom center;
       opacity: 0;
       transition: opacity 0.2s ease;
       pointer-events: none;
