@@ -374,7 +374,7 @@
     <div class="egg-backdrop"></div>
     <div class="egg-card" role="dialog" aria-modal="true" aria-label="Easter egg — breakdancing video">
       <button class="egg-close" type="button" aria-label="Close">✕</button>
-      <video src="assets/easter-egg-dance.mp4" poster="assets/easter-egg-dance-poster.jpg" controls playsinline preload="none"></video>
+      <video src="assets/easter-egg-dance.mp4" poster="assets/easter-egg-dance-poster.jpg" controls controlslist="nodownload" disablepictureinpicture playsinline preload="none"></video>
       <p class="egg-msg">My other passion is breakdancing 🤸‍♂️ — and I've got a project for dance lovers in the works. Stay tuned!</p>
     </div>
   </div>
@@ -461,6 +461,9 @@
       setEggStage(0);
       egg.focus();
     }
+
+    // friction only — the file itself stays publicly fetchable
+    eggVideo.addEventListener('contextmenu', (event) => event.preventDefault());
 
     eggClose.addEventListener('click', closeEggModal);
     eggModal.querySelector('.egg-backdrop').addEventListener('click', closeEggModal);
