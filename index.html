@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Bong Tze Yaw, Ruby on Rails backend engineer. Site under construction.">
+  <title>Bong Tze Yaw — Ruby on Rails Backend Engineer</title>
+  <style>
+    /* Dark theme — "4A Cobalt" */
+    :root {
+      color-scheme: dark;
+      --bg: #0f1115;
+      --card-bg: #1b1f27;
+      --border: #262c37;
+      --text: #e8ebf0;
+      --text-secondary: #b6bdc9;
+      --muted: #7e8794;
+      --accent: #4a94ef;
+      --accent-deep: #2456a8;
+      --notice-bg: rgba(74, 148, 239, 0.12);
+      --notice-text: #4a94ef;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      line-height: 1.6;
+    }
+    main {
+      background: var(--card-bg);
+      border: 1px solid var(--accent-deep);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      max-width: 43rem;
+      width: 100%;
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+    h1 {
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+    .links {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: border-color 0.2s ease;
+    }
+    .links a:hover, .links a:focus-visible { border-color: var(--accent); }
+    .notice {
+      margin-top: 2rem;
+      background: var(--notice-bg);
+      border: 1px solid var(--accent-deep);
+      color: var(--notice-text);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+    .notice a {
+      color: var(--notice-text);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .notice a:hover, .notice a:focus-visible { text-decoration: none; }
+
+    /* UFO tractor-beam abduction */
+    a.ufo-scene {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: fit-content;
+      margin: 0.75rem auto 0;
+      padding: 0 1rem 0.25rem;
+      text-decoration: none;
+    }
+    .saucer {
+      width: 76px;
+      height: auto;
+      position: relative;
+      z-index: 1;
+    }
+    .beam {
+      position: absolute;
+      top: 30px;
+      bottom: 0;
+      left: 50%;
+      width: 150px;
+      transform: translateX(-50%);
+      clip-path: polygon(50% 0, 0 100%, 100% 100%);
+      background: linear-gradient(to bottom, rgba(53, 179, 137, 0.5), rgba(53, 179, 137, 0.05));
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .ufo-word {
+      display: inline-flex;
+      margin-top: 2.4rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+    .letter { display: inline-block; }
+    .ufo-scene:hover .beam,
+    .ufo-scene:focus-visible .beam { opacity: 1; }
+    .ufo-scene:hover .saucer,
+    .ufo-scene:focus-visible .saucer { animation: bob 2s ease-in-out infinite; }
+    .ufo-scene:hover .light,
+    .ufo-scene:focus-visible .light { animation: blink 0.8s ease-in-out infinite; }
+    /* letters are sucked up once; .abducting (click) must use the exact same
+       animation shorthand so already-abducted letters don't restart */
+    .ufo-scene:hover .letter,
+    .ufo-scene:focus-visible .letter,
+    .ufo-scene.abducting .letter {
+      animation: abduct 1s ease-in forwards;
+      animation-delay: calc(var(--i) * 0.1s);
+    }
+    .cta {
+      position: absolute;
+      bottom: 0.35rem;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #35b389;
+      text-shadow: 0 0 8px rgba(53, 179, 137, 0.9), 0 0 20px rgba(53, 179, 137, 0.5);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .ufo-scene:hover .cta,
+    .ufo-scene:focus-visible .cta {
+      animation: cta-appear 0.6s ease-out 1.9s forwards,
+                 cta-flicker 2.4s linear 2.5s infinite;
+    }
+    /* click: final abduction, then redirect (see script) */
+    .ufo-scene.abducting .beam { opacity: 1; }
+    .ufo-scene.abducting .cta { animation: none; opacity: 0; }
+    .ufo-scene.abducting .saucer {
+      animation: fly-away 0.5s ease-in 0.55s forwards;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    @keyframes abduct {
+      60% { opacity: 1; }
+      to {
+        transform: translate(var(--dx, 0px), var(--dy, -3.2em)) scale(0.1);
+        opacity: 0;
+      }
+    }
+    @keyframes fly-away {
+      to { transform: translateY(-90px) scale(0.3); opacity: 0; }
+    }
+    @keyframes cta-appear {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes cta-flicker {
+      0%, 100% { opacity: 1; }
+      8% { opacity: 0.55; }
+      12% { opacity: 0.95; }
+      46% { opacity: 0.8; }
+      52% { opacity: 1; }
+      74% { opacity: 0.6; }
+      79% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ufo-scene .saucer, .ufo-scene .light, .ufo-scene .letter {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Hi 👋 I'm Yaw, a Ruby on Rails backend engineer</h1>
+    <div class="links">
+      <a href="https://github.com/bongtzeyaw" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/bongtzeyaw/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+    <p class="notice">🚧 Site under construction — while you wait, come see what I'm working on!
+      <a class="ufo-scene" href="https://ufo.bongtzeyaw.com" target="_blank" rel="noopener noreferrer" aria-label="UFO mapper — my current project">
+        <svg class="saucer" viewBox="0 0 120 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="saucer-body" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4a94ef"/>
+              <stop offset="1" stop-color="#2456a8"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="60" cy="26" rx="20" ry="16" fill="#b6bdc9"/>
+          <ellipse cx="60" cy="38" rx="46" ry="14" fill="url(#saucer-body)"/>
+          <ellipse cx="60" cy="48" rx="18" ry="7" fill="#14171d"/>
+          <circle class="light" cx="28" cy="38" r="3" fill="#35b389"/>
+          <circle class="light" cx="44" cy="41" r="3" fill="#35b389"/>
+          <circle class="light" cx="60" cy="42" r="3" fill="#35b389"/>
+          <circle class="light" cx="76" cy="41" r="3" fill="#35b389"/>
+          <circle class="light" cx="92" cy="38" r="3" fill="#35b389"/>
+        </svg>
+        <span class="beam" aria-hidden="true"></span>
+        <span class="ufo-word" aria-hidden="true"><span class="letter" style="--i:0">U</span><span class="letter" style="--i:1">F</span><span class="letter" style="--i:2">O</span><span class="letter" style="--i:3">&nbsp;</span><span class="letter" style="--i:4">m</span><span class="letter" style="--i:5">a</span><span class="letter" style="--i:6">p</span><span class="letter" style="--i:7">p</span><span class="letter" style="--i:8">e</span><span class="letter" style="--i:9">r</span></span>
+        <span class="cta" aria-hidden="true">Click to view</span>
+      </a>
+    </p>
+  </main>
+  <script>
+    const scene = document.querySelector('.ufo-scene');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // aim each letter at the saucer's underside so the abduction converges
+    // on the ship instead of rising straight up
+    const saucer = scene.querySelector('.saucer');
+    const letters = scene.querySelectorAll('.letter');
+    function aimLetters() {
+      const s = saucer.getBoundingClientRect();
+      const targetX = s.left + s.width / 2;
+      const targetY = s.top + s.height * 0.75;
+      letters.forEach((letter) => {
+        const r = letter.getBoundingClientRect();
+        letter.style.setProperty('--dx', (targetX - (r.left + r.width / 2)).toFixed(1) + 'px');
+        letter.style.setProperty('--dy', (targetY - (r.top + r.height / 2)).toFixed(1) + 'px');
+      });
+    }
+    aimLetters();
+    window.addEventListener('resize', () => {
+      // skip while animating — transformed letters would give wrong vectors
+      if (!scene.matches(':hover') && !scene.classList.contains('abducting')) aimLetters();
+    });
+    scene.addEventListener('click', (event) => {
+      if (reducedMotion) return;
+      event.preventDefault();
+      if (scene.classList.contains('abducting')) return;
+      scene.classList.add('abducting');
+      setTimeout(() => {
+        const tab = window.open(scene.href, '_blank');
+        if (tab) tab.opener = null;
+        else window.location.href = scene.href;
+        scene.classList.remove('abducting');
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
